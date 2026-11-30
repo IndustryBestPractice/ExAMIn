@@ -1,0 +1,71 @@
+{
+    "severity": {
+        "max": 4,
+        "critical":4,
+        "high":3,
+        "medium":2,
+        "low":1
+    },
+    "eati": {
+        "e": {
+            "max": 3,
+            "none": 1,
+            "poc": 2,
+            "active": 3
+        },
+        "a": {
+            "max": 2,
+            "no": 1,
+            "yes": 2
+        },
+        "ti": {
+            "max": 2,
+            "partial": 1,
+            "total": 2
+        },
+        "max": 7
+    },
+    "mw": {
+        "mission": {
+            "max": 3,
+            "minimal": 1,
+            "support": 2,
+            "essential": 3
+        },
+        "wellbeing": {
+            "max": 3,
+            "minimal": 1,
+            "material": 2,
+            "irreversible": 3
+        },
+        "max": 6
+    },
+    "ac": {
+        "low": 2,
+        "l":2,
+        "high": 1,
+        "h":1,
+        "max": 2
+    },
+    "shiftleft": {
+        "max": 2
+    },
+    "av": {
+        "max": 4,
+        "physical": 1,
+        "p":1,
+        "local": 2,
+        "l":2,
+        "adjacent":3,
+        "a":3,
+        "network":4,
+        "n":4
+    },
+    "at": {
+        "max": 2,
+        "n": 2,
+        "none": 2,
+        "p": 1,
+        "present": 1
+    }
+}

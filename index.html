@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CVE Dashboard</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:20px;
+}
+
+.filter-btn{
+    margin:3px;
+    padding:6px 12px;
+    cursor:pointer;
+}
+
+.filter-btn.active{
+    background:#0078d4;
+    color:white;
+}
+
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.card{
+    border:1px solid #ccc;
+    border-radius:6px;
+    padding:10px;
+    min-width:180px;
+}
+
+table{
+    border-collapse:collapse;
+    width:100%;
+    margin-bottom:20px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:6px;
+}
+
+th{
+    background:#f0f0f0;
+}
+
+.heat{
+    cursor:pointer;
+    text-align:center;
+    font-weight:bold;
+}
+
+.heat:hover{
+    outline:2px solid black;
+}
+
+#search{
+    width:500px;
+    padding:8px;
+    font-size:16px;
+}
+
+#error{
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>CVE Risk Dashboard</h1>
+
+<div id="error"></div>
+
+<!--
+<div id="summary" class="card-container"></div>
+-->
+
+<p>
+<form id="searchForm">
+    <input
+        id="search"
+        placeholder="Search CVE, CWE, vector, reasoning..."
+        style="width:500px;padding:8px;font-size:16px;"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+    <button type="button" id="clearBtn">
+        Clear
+    </button>
+</form>
+</p>
+
+<h2>Likelihood Criticality → Reduced Criticality</h2>
+<div id="heatmapReduction"></div>
+
+<h2>Likelihood Criticality → Likelihood Rating</h2>
+<div id="heatmapCurrent"></div>
+
+<h2>Filters</h2>
+
+<div id="filters">
+
+    <hr>
+
+    <h3>Date Filters</h3>
+
+    <div>
+
+        <b>Published Date</b><br>
+
+        From:
+        <input
+            type="date"
+            id="publishedStart"
+        >
+
+        To:
+        <input
+            type="date"
+            id="publishedEnd"
+        >
+
+    </div>
+
+    <br>
+
+    <div>
+
+        <b>Updated Date</b><br>
+
+        From:
+        <input
+            type="date"
+            id="updatedStart"
+        >
+
+        To:
+        <input
+            type="date"
+            id="updatedEnd"
+        >
+
+    </div>
+
+    <br>
+
+    <button id="applyDateFilters">
+        Apply Date Filters
+    </button>
+
+    <button id="clearDateFilters">
+        Clear Date Filters
+    </button>
+
+    <hr>
+
+    <b>CISA KEV</b><br>
+
+    <button class="filter-btn"
+        data-filter="cisa_kev"
+        data-value="true">
+        KEV
+    </button>
+
+    <button class="filter-btn"
+        data-filter="cisa_kev"
+        data-value="false">
+        Non-KEV
+    </button>
+
+    <hr>
+    <h3>Criticality Filter Mode</h3>
+
+    <label>
+        <input
+            type="radio"
+            name="criticalityMode"
+            value="reduced"
+            checked
+        >
+        Reduced Criticality
+    </label>
+
+    <label style="margin-left:20px;">
+        <input
+            type="radio"
+            name="criticalityMode"
+            value="base"
+        >
+        Base Criticality
+    </label>
+    <br>
+    <br>
+    <b>Criticality Filter</b><br>
+
+    <button class="filter-btn"
+        data-filter="criticality"
+        data-value="Critical">
+        Critical
+    </button>
+
+    <button class="filter-btn"
+        data-filter="criticality"
+        data-value="High">
+        High
+    </button>
+
+    <button class="filter-btn"
+        data-filter="criticality"
+        data-value="Medium">
+        Medium
+    </button>
+
+    <button class="filter-btn"
+        data-filter="criticality"
+        data-value="Low">
+        Low
+    </button>
+
+    <button class="filter-btn"
+        data-filter="criticality"
+        data-value="Informational">
+        Informational
+    </button>
+
+    <hr>
+
+    <b>SSVC Exploitable</b><br>
+
+    <button class="filter-btn"
+        data-filter="ssvc_exploitable"
+        data-value="active">
+        Active
+    </button>
+
+    <button class="filter-btn"
+        data-filter="ssvc_exploitable"
+        data-value="poc">
+        PoC
+    </button>
+
+    <button class="filter-btn"
+        data-filter="ssvc_exploitable"
+        data-value="none">
+        None
+    </button>
+
+    <hr>
+
+    <b>SSVC Automatable</b><br>
+
+    <button class="filter-btn"
+        data-filter="ssvc_automatable"
+        data-value="yes">
+        Yes
+    </button>
+
+    <button class="filter-btn"
+        data-filter="ssvc_automatable"
+        data-value="no">
+        No
+    </button>
+
+    <hr>
+
+    <b>Technical Impact</b><br>
+
+    <button class="filter-btn"
+        data-filter="ssvc_technical_impact"
+        data-value="total">
+        Total
+    </button>
+
+    <button class="filter-btn"
+        data-filter="ssvc_technical_impact"
+        data-value="partial">
+        Partial
+    </button>
+
+</div>
+
+<h2>Results</h2>
+
+<div id="resultCount" style="margin-bottom:10px;font-weight:bold;">
+No filters selected
+</div>
+
+<div id="pageInfo"></div>
+
+<button id="prevPage">
+Previous
+</button>
+
+<button id="nextPage">
+Next
+</button>
+
+<table>
+<thead>
+<tr>
+<th>CVE</th>
+<th>Original</th>
+<th>Reduced</th>
+<th>KEV</th>
+<th>Exploitable</th>
+<th>Automatable</th>
+<th>Technical Impact</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+
+<tbody id="results">
+<tr>
+<td colspan="8" style="text-align:center">
+Search for a CVE or click a heatmap cell to display results
+</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Details</h2>
+<div id="details"></div>
+
+<script src="sql-wasm.js"></script>
+
+<script>
+
+let db = null;
+let TOTAL_CVES = 0;
+
+let activeFilters = {};
+
+let criticalityMode = "reduced";
+
+let activeDateFilters = {};
+
+let currentRows = [];
+let currentPage = 0;
+
+const PAGE_SIZE = 50;
+
+function loadPage(page = 0){
+
+    currentPage = page;
+
+    const {
+        where,
+        params
+    } = buildWhereClause();
+
+    const countSql = `
+        SELECT COUNT(*) AS count
+        ${where}
+    `;
+
+    totalFilteredRows =
+        query(countSql, params)[0].count;
+
+    const dataSql = `
+        SELECT *
+        ${where}
+        ORDER BY cve_id
+        LIMIT ?
+        OFFSET ?
+    `;
+
+    const rows =
+        query(
+            dataSql,
+            [
+                ...params,
+                PAGE_SIZE,
+                currentPage * PAGE_SIZE
+            ]
+        );
+
+    renderRows(rows);
+
+    updateResultCount(
+        totalFilteredRows
+    );
+
+    document.getElementById(
+        "pageInfo"
+    ).textContent =
+        `Page ${
+            currentPage + 1
+        } of ${
+            Math.max(
+                1,
+                Math.ceil(
+                    totalFilteredRows /
+                    PAGE_SIZE
+                )
+            )
+        }`;
+}
+
+function buildHeatmaps(){
+
+    const reduction = {};
+
+    query(`
+        SELECT
+            likelihood_criticality,
+            reduced_criticality,
+            COUNT(*) count
+        FROM cve_risk_table
+        GROUP BY
+            likelihood_criticality,
+            reduced_criticality
+    `).forEach(r=>{
+
+        reduction[
+            `${r.likelihood_criticality}|${r.reduced_criticality}`
+        ] = r.count;
+
+    });
+
+    buildHeatmap(
+        "heatmapReduction",
+        reduction,
+        criticalityOrder,
+        criticalityOrder,
+        "reduction"
+    );
+
+    const current = {};
+
+    query(`
+        SELECT
+            likelihood_criticality,
+            likelihood_rating,
+            COUNT(*) count
+        FROM cve_risk_table
+        GROUP BY
+            likelihood_criticality,
+            likelihood_rating
+    `).forEach(r=>{
+
+        current[
+            `${r.likelihood_criticality}|${r.likelihood_rating}`
+        ] = r.count;
+
+    });
+
+    buildHeatmap(
+        "heatmapCurrent",
+        current,
+        criticalityOrder,
+        ratingOrder,
+        "current"
+    );
+}
+
+function query(sql, params = []) {
+
+    const stmt = db.prepare(sql);
+
+    stmt.bind(params);
+
+    const rows = [];
+
+    while (stmt.step()) {
+        rows.push(
+            stmt.getAsObject()
+        );
+    }
+
+    stmt.free();
+
+    return rows;
+}
+
+function dateInRange(
+    value,
+    start,
+    end
+){
+
+    if(!value){
+        return false;
+    }
+
+    const date =
+        new Date(value);
+
+    if(
+        start &&
+        date < new Date(start)
+    ){
+        return false;
+    }
+
+    if(
+        end &&
+        date > new Date(end)
+    ){
+        return false;
+    }
+
+    return true;
+}
+
+function updateResultCount(count){
+
+    const pct =
+        TOTAL_CVES
+        ? (
+            count /
+            TOTAL_CVES *
+            100
+        ).toFixed(2)
+        : 0;
+
+    document.getElementById(
+        "resultCount"
+    ).textContent =
+        `Showing ${count.toLocaleString()} of ${TOTAL_CVES.toLocaleString()} CVEs (${pct}%)`;
+}
+
+function buildWhereClause() {
+
+    let where = `
+        FROM cve_risk_table
+        WHERE 1=1
+    `;
+
+    const params = [];
+
+    Object.entries(activeFilters).forEach(([field, values]) => {
+
+        const valueArray = Array.from(values);
+
+        if (!valueArray.length) {
+            return;
+        }
+
+        let actualField = field;
+
+        if (field === "criticality") {
+            actualField =
+                criticalityMode === "base"
+                ? "likelihood_criticality"
+                : "reduced_criticality";
+        }
+
+        where += `
+            AND lower(trim(${actualField}))
+            IN (${valueArray.map(() => "?").join(",")})
+        `;
+
+        params.push(...valueArray);
+
+    });
+
+    if (activeDateFilters.published) {
+
+        if (activeDateFilters.published.start) {
+            where += `
+                AND date_published >= ?
+            `;
+            params.push(activeDateFilters.published.start);
+        }
+
+        if (activeDateFilters.published.end) {
+            where += `
+                AND date_published <= ?
+            `;
+            params.push(activeDateFilters.published.end);
+        }
+    }
+
+    if (activeDateFilters.updated) {
+
+        if (activeDateFilters.updated.start) {
+            where += `
+                AND date_updated >= ?
+            `;
+            params.push(activeDateFilters.updated.start);
+        }
+
+        if (activeDateFilters.updated.end) {
+            where += `
+                AND date_updated <= ?
+            `;
+            params.push(activeDateFilters.updated.end);
+        }
+    }
+
+    return {
+        where,
+        params
+    };
+}
+
+
+
+function applyFilters(){
+
+    const hasButtonFilters =
+        Object.keys(activeFilters).length > 0;
+
+    const hasDateFilters =
+        Object.keys(activeDateFilters).length > 0;
+
+    if(
+        !hasButtonFilters &&
+        !hasDateFilters
+    ){
+        clearResults();
+        return;
+    }
+
+    loadPage(0);
+}
+
+const criticalityOrder = [
+    "Critical",
+    "High",
+    "Medium",
+    "Low",
+    "Informational"
+];
+
+const ratingOrder = [
+    "Certain",
+    "Likely",
+    "Possible",
+    "Unlikely",
+    "Remote",
+    "Informational"
+];
+
+function clearResults(){
+
+    updateResultCount(0);
+
+    document.getElementById("results")
+        .innerHTML = `
+        <tr>
+            <td colspan="8"
+                style="text-align:center">
+                Search for a CVE or click a heatmap cell to display results
+            </td>
+        </tr>
+    `;
+}
+
+function color(count,max){
+
+    let ratio = max ? (count/max) : 0;
+
+    let g = Math.floor(
+        255 - (ratio * 255)
+    );
+
+    return `rgb(255,${g},${g})`;
+}
+
+/*
+function createSummary(summary){
+
+    let html = "";
+
+    for(const [k,v] of Object.entries(summary)){
+
+        html += `
+        <div class="card">
+            <b>${k}</b><br>
+            ${v}
+        </div>`;
+    }
+
+    document
+        .getElementById("summary")
+        .innerHTML = html;
+}
+*/
+
+function buildHeatmap(
+    container,
+    data,
+    rows,
+    cols,
+    mode
+){
+
+    let values =
+        Object.values(data);
+
+    let max =
+        Math.max(...values,1);
+
+    let html =
+        "<table>";
+
+    html += "<tr><th></th>";
+
+    for(const col of cols)
+        html += `<th>${col}</th>`;
+
+    html += "</tr>";
+
+    for(const row of rows){
+
+        html += `<tr><th>${row}</th>`;
+
+        for(const col of cols){
+
+            const key =
+                `${row}|${col}`;
+
+            const count =
+                data[key] || 0;
+
+            html += `
+            <td
+                class="heat"
+                data-mode="${mode}"
+                data-row="${row}"
+                data-col="${col}"
+                style="background:${color(count,max)}"
+            >
+                ${count}
+            </td>`;
+        }
+
+        html += "</tr>";
+    }
+
+    html += "</table>";
+
+    document
+      .getElementById(container)
+      .innerHTML = html;
+}
+
+/*
+function renderRows(rows){
+
+    updateResultCount(rows.length);
+
+    const tbody =
+        document.getElementById(
+            "results"
+        );
+
+    tbody.innerHTML = "";
+
+    rows.forEach(row=>{
+
+        const tr =
+            document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${row.cve_id}</td>
+                <td>${row.likelihood_criticality || ""}</td>
+                <td>${row.reduced_criticality || ""}</td>
+                <td>${row.ssvc_exploitable || ""}</td>
+                <td>${row.ssvc_automatable || ""}</td>
+                <td>${row.ssvc_technical_impact || ""}</td>
+                <td>${row.reduction_reasoning || ""}</td>
+            `;
+
+        tr.onclick =
+            ()=>showDetail(row);
+
+        tbody.appendChild(tr);
+    });
+}
+*/
+
+function renderRows(rows){
+
+    const tbody =
+        document.getElementById(
+            "results"
+        );
+
+    tbody.innerHTML = "";
+
+    rows.forEach(row => {
+
+        const tr =
+            document.createElement("tr");
+
+        const shortReason =
+            (row.reduction_reasoning || "")
+            .length > 120
+            ? row.reduction_reasoning.substring(0,120) + "..."
+            : (row.reduction_reasoning || "");
+
+        tr.innerHTML = `
+            <td>${row.cve_id}</td>
+            <td>${row.likelihood_criticality || ""}</td>
+            <td>${row.reduced_criticality || ""}</td>
+            <td>${row.cisa_kev || ""}</td>
+            <td>${row.ssvc_exploitable || ""}</td>
+            <td>${row.ssvc_automatable || ""}</td>
+            <td>${row.ssvc_technical_impact || ""}</td>
+            <td>${shortReason}</td>
+        `;
+
+        tr.onclick =
+            () => showDetail(row);
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+function renderCurrentPage(){
+
+    const tbody =
+        document.getElementById("results");
+
+    tbody.innerHTML = "";
+
+    const start =
+        currentPage * PAGE_SIZE;
+
+    const end =
+        start + PAGE_SIZE;
+
+    const pageRows =
+        currentRows.slice(start,end);
+
+    updateResultCount(
+        currentRows.length
+    );
+
+    pageRows.forEach(row=>{
+
+        const tr =
+            document.createElement("tr");
+
+        const shortReason =
+            (row.reduction_reasoning || "")
+            .length > 120
+
+            ? row.reduction_reasoning.substring(0,120) + "..."
+            : (row.reduction_reasoning || "");
+
+        tr.innerHTML = `
+            <td>${row.cve_id}</td>
+            <td>${row.likelihood_criticality || ""}</td>
+            <td>${row.reduced_criticality || ""}</td>
+            <td>${row.cisa_kev || ""}</td>
+            <td>${row.ssvc_exploitable || ""}</td>
+            <td>${row.ssvc_automatable || ""}</td>
+            <td>${row.ssvc_technical_impact || ""}</td>
+            <td>${shortReason}</td>
+        `;
+
+        tr.onclick =
+            ()=>showDetail(row);
+
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById(
+        "pageInfo"
+    ).textContent =
+
+    `Showing ${
+        start + 1
+    }-${
+        Math.min(
+            end,
+            currentRows.length
+        )
+    } of ${
+        currentRows.length
+            .toLocaleString()
+    } matching CVEs`;
+}
+
+function showDetail(c){
+
+    let html =
+        "<table>";
+
+    for(const [k,v]
+        of Object.entries(c)){
+
+        html += `
+        <tr>
+            <td><b>${k}</b></td>
+            <td>${v ?? ""}</td>
+        </tr>`;
+    }
+
+    html += "</table>";
+
+    document
+      .getElementById("details")
+      .innerHTML = html;
+}
+
+document
+.getElementById(
+    "applyDateFilters"
+)
+.addEventListener(
+    "click",
+    function(){
+
+        activeDateFilters = {};
+
+        const publishedStart =
+            document.getElementById(
+                "publishedStart"
+            ).value;
+
+        const publishedEnd =
+            document.getElementById(
+                "publishedEnd"
+            ).value;
+
+        const updatedStart =
+            document.getElementById(
+                "updatedStart"
+            ).value;
+
+        const updatedEnd =
+            document.getElementById(
+                "updatedEnd"
+            ).value;
+
+        if(
+            publishedStart ||
+            publishedEnd
+        ){
+            activeDateFilters
+                .published = {
+
+                start:
+                    publishedStart,
+
+                end:
+                    publishedEnd
+            };
+        }
+
+        if(
+            updatedStart ||
+            updatedEnd
+        ){
+            activeDateFilters
+                .updated = {
+
+                start:
+                    updatedStart,
+
+                end:
+                    updatedEnd
+            };
+        }
+
+        applyFilters();
+
+    }
+);
+
+document
+.querySelectorAll(
+    'input[name="criticalityMode"]'
+)
+.forEach(radio => {
+
+    radio.addEventListener(
+        "change",
+        function(){
+
+            criticalityMode =
+                this.value;
+
+            applyFilters();
+        }
+    );
+
+});
+
+document
+.getElementById(
+    "clearDateFilters"
+)
+.addEventListener(
+    "click",
+    function(){
+
+        document.getElementById(
+            "publishedStart"
+        ).value = "";
+
+        document.getElementById(
+            "publishedEnd"
+        ).value = "";
+
+        document.getElementById(
+            "updatedStart"
+        ).value = "";
+
+        document.getElementById(
+            "updatedEnd"
+        ).value = "";
+
+        activeDateFilters = {};
+
+        applyFilters();
+
+    }
+);
+
+document.addEventListener(
+    "click",
+    function(e){
+
+        if(
+            !e.target.classList.contains(
+                "filter-btn"
+            )
+        ){
+            return;
+        }
+
+        const field =
+            e.target.dataset.filter;
+
+        const value =
+            e.target.dataset.value
+            .toLowerCase();
+
+        if(!activeFilters[field]){
+
+            activeFilters[field] =
+                new Set();
+        }
+
+        if(
+            activeFilters[field]
+                .has(value)
+        ){
+
+            activeFilters[field]
+                .delete(value);
+
+            e.target.classList
+                .remove("active");
+
+            if(
+                activeFilters[field]
+                    .size === 0
+            ){
+                delete activeFilters[field];
+            }
+
+        } else {
+
+            activeFilters[field]
+                .add(value);
+
+            e.target.classList
+                .add("active");
+        }
+
+        applyFilters();
+    }
+);
+
+document.addEventListener(
+    "click",
+    e=>{
+
+    if(
+        !e.target.classList
+            .contains("heat")
+    ){
+        return;
+    }
+
+    let row =
+        e.target.dataset.row;
+
+    let col =
+        e.target.dataset.col;
+
+    let mode =
+        e.target.dataset.mode;
+
+    let matches = [];
+
+    if(mode==="reduction"){
+
+        matches = query(`
+            SELECT *
+            FROM cve_risk_table
+            WHERE
+                likelihood_criticality = ?
+                AND reduced_criticality = ?
+        `,
+        [
+            row,
+            col
+        ]);
+    }
+
+    if(mode==="current"){
+
+        matches = query(`
+            SELECT *
+            FROM cve_risk_table
+            WHERE
+                likelihood_criticality = ?
+                AND likelihood_rating = ?
+        `,
+        [
+            row,
+            col
+        ]);
+    }
+
+    renderRows(matches);
+
+});
+
+document
+.getElementById("searchForm")
+.addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+        let q =
+            document
+            .getElementById("search")
+            .value
+            .toLowerCase()
+            .trim();
+
+        if(!q){
+
+            clearResults();
+            return;
+        }
+
+        const matches =
+            query(`
+                SELECT *
+                FROM cve_risk_table
+                WHERE
+                    lower(cve_id) LIKE ?
+                    OR lower(cwe_ids) LIKE ?
+                    OR lower(cvss_latest_vector) LIKE ?
+                    OR lower(cvg_vector) LIKE ?
+                    OR lower(reduction_reasoning) LIKE ?
+                LIMIT 5000
+            `,
+            [
+                `%${q}%`,
+                `%${q}%`,
+                `%${q}%`,
+                `%${q}%`,
+                `%${q}%`
+            ]);
+
+        renderRows(matches);
+    }
+);
+
+document
+.getElementById("clearBtn")
+.addEventListener(
+    "click",
+    function(){
+
+        document
+            .getElementById("search")
+            .value = "";
+
+        clearResults();
+    }
+);
+
+document
+.getElementById("prevPage")
+.addEventListener(
+    "click",
+    () => {
+
+        if(currentPage > 0){
+
+            loadPage(
+                currentPage - 1
+            );
+
+        }
+
+    }
+);
+
+document
+.getElementById("nextPage")
+.addEventListener(
+    "click",
+    () => {
+
+        const maxPage =
+            Math.ceil(
+                totalFilteredRows /
+                PAGE_SIZE
+            ) - 1;
+
+        if(currentPage < maxPage){
+
+            loadPage(
+                currentPage + 1
+            );
+
+        }
+
+    }
+);
+
+
+async function loadDatabase(){
+
+    const SQL =
+        await initSqlJs({
+            locateFile:file=>file
+        });
+
+    const response =
+        await fetch(
+            "index.db.gz"
+        );
+
+    if(!response.ok){
+        throw new Error(
+            `HTTP ${response.status}`
+        );
+    }
+
+    const compressed =
+        await response.arrayBuffer();
+
+    const ds =
+        new DecompressionStream(
+            "gzip"
+        );
+
+    const decompressed =
+        await new Response(
+            new Blob([compressed])
+            .stream()
+            .pipeThrough(ds)
+        ).arrayBuffer();
+
+    db = new SQL.Database(
+        new Uint8Array(
+            decompressed
+        )
+    );
+
+    TOTAL_CVES =
+        query(`
+            SELECT COUNT(*) count
+            FROM cve_risk_table
+        `)[0].count;
+
+    document
+        .getElementById(
+            "error"
+        )
+        .textContent =
+        `Loaded ${TOTAL_CVES.toLocaleString()} CVEs`;
+
+    buildHeatmaps();
+}
+
+loadDatabase()
+.catch(err=>{
+    console.error(err);
+
+    document
+        .getElementById(
+            "error"
+        )
+        .textContent =
+        err.message;
+});
+
+</script>
+
+</body>
+</html>
