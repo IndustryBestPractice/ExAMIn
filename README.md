@@ -34,6 +34,31 @@ If you want to run the process without re-downloading all the datasources again 
 
 python3 database_create.py && python3 cti_input.py && python3 calibrated_vector_generation_class.py && python3 webpage_export.py
 
+## HOW TO MODIFY THE PROCESS
+If you choose to download and run for yourself, there are a few important things to note:
+
+1) This whole process takes an input file called **example_vulnerable_file_fake.csv**. This is configurable in the **global_variables.py** file.
+2) This file is a CSV that configured with the following columns of data:
+**computer_name,cve_list,business_importance,customer_impact**
+
+- the **business_importance** takes input from SSVC customer_impact vector (minimal/support/essential)
+- the **customer_impact** takes input from SSVC wellbeing_impact vector (minimal/material/irreversible)
+- **cve_list** is a semi-colon delimited list of CVE's found on each computer name in the **computer_name** column.
+3) If you do NOT want to use the "risk reduction" modifiers and instead rely only on SSVC for criticality, open the **prioritization.py** file and modify the variable **use_risk_reduced_cvg_data** to False.
+4) If you intend on bringing your own vulnerability file from your own vulnerability scanner, modify the file **prioritization.py** file and modify the variable **generate_test_file** to False. Otherwise, it will generate fake computer/CVE pairs just to complete the whole process.
+
+This will generate a file called **ExAMIn_output.csv**. This file will contain a prioritized list of Host/CVE combinations that that should be resolved in order. This will help resource strapped teams REALLY focus.
+
+# USE CASE
+1) You are a small shop. You just stood up your vulnerability management program. You have no budget and no tools. You download OpenVAS Community Edition and do vulnerability scanning. Create the necessary input file for this project, and run it. Take the output and ask your admin team to fix JUST THOSE CVE's if they don't have time to do anything else.
+
+2) You are a cyber analyst at a large retail firm. Your organization has money and resources, but are cutting back on staff due to "AI" and efficiency. You are on a team of 4. You keep reading in the news about all these VERY SCARY vulnerabilities and you are getting burnt out. If everything is scary, nothing is scary. Use this process similar to #1. Generate the output file and tell your teams to focus on those.
+
+When your boss asks about **SCARY VULN OF THE WEEK #18**, use this web page to look it up and show them why it's not actually scary. Listing things in terms of exploitability usually helps.
+
+# WHEN TO IGNORE THIS RANKING
+DMZ assets should never be trifled with. If you have an exploitable vulnerability on a DMZ asset, there is no "risk reduction" - patch it ASAP.
+
 # WHERE THIS PROJECT CAME FROM
 
 **ExAMIn (Exploitable, Automatable, Mission Impact, Wellbeing Impact, ATT&CK Mapping INdex)** is an open-source vulnerability prioritization framework designed to help resource-constrained organizations focus remediation efforts on vulnerabilities that present the greatest real-world risk.
