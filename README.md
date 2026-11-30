@@ -111,7 +111,7 @@ CVG attempts to normalize vulnerabilities into a comparable modern scoring model
 - Using probabilistic mapping of missing metrics.
 - Producing approximate CVSSv4 vector strings for older vulnerabilities.
 
-![alt text](Research and Images/cvg-upgrade-path.png)
+![CVG Flowchart](Research and Images/cvg-upgrade-path.png)   
 
 Research found generated vectors achieved approximately:
 
