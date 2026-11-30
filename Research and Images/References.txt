@@ -1,0 +1,101 @@
+REFERENCES
+[1]
+“CVSS Severity Distribution Over Time,” NIST NVD. Accessed: Nov. 30, 2025.
+[Online].
+Available:
+https://nvd.nist.gov/general/visualizations/vulnerability-
+visualizations/cvss-severity-distribution-over-time#CVSSSeverityOverTime
+[2]
+Carlos Arcila, Nilesh Pritam, and Sebrina Kepple, “2024 Data Breach
+Investigations Report: Vulnerability exploitation boom threatens cybersecurity,”
+Verizon Databreach Report.
+Available:
+https://www.verizon.com/about/news/2024-data-breach-investigations-report-vulnerability-exploitation-boom
+[3]
+Carlos Arcila, “Verizon’s 2025 Data Breach Investigations Report: Alarming surge
+in cyberattacks through third-parties,” Verizon Databreach Report.
+Available: 
+https://www.verizon.com/about/news/2025-data-breach-investigations-report
+[4]
+Éireann Leverett, “The 2024 Vulnerability Forecast: Year in Review.” 
+Available:
+https://www.first.org/blog/20250106-Vulnerability-Forecast-Year-in-Review
+[5]
+“Vulnerability Management - Glossary,” NIST.
+Available: 
+https://csrc.nist.gov/glossary/term/Vulnerability_Management
+[6]
+Susan Moore, “Gartner Identifies Three Factors Influencing Growth in Security
+Spending,” Gartner Press Release.
+Available:
+24https://www.gartner.com/en/newsroom/press-releases/2022-10-13-gartner-identifies-three-factors-influencing-growth-i
+[7]
+E. Vergara Cobos, S. Cakir, S. Straub, C. Z. Qiang, and C. Torgusson, “A Review
+of the Economic Costs of Cyber Incidents.” 
+Available:
+https://documents1.worldbank.org/curated/en/099092324164536687/pdf/P17876919ffee4079180e81701969ad0a18.pdf
+[8]
+“FE DE R A L B U RE A U O F I N VE S TI G A TIO N.”
+Available:
+https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf
+[9]
+“F ED E RA L BU R EAU OF I NV ES TIG ATION 2.” 
+Available:
+https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf
+[10]
+“Data Security Standard Requirements and Testing Procedures,” 2024.
+Available:
+https://docs-prv.pcisecuritystandards.org/PCI%20DSS/Standard/PCI-DSS-v4_0_1.pdf
+[11]
+M. Fleckenstein, A. Obaidi, and N. Tryfona, “A Review of Data Valuation
+Approaches and Building and Scoring a Data Valuation Model,” Harvard Data
+Science Review, vol. 5, no. 1, Jan. 2023, doi: 10.1162/99608f92.c18db966.
+[12]
+“NIST NVD Data Feeds.”
+Available:
+https://nvd.nist.gov/vuln/data-feeds
+25[13]
+“CVEs and the NVD Process,” NIST NVD.
+Available: https://nvd.nist.gov/general/cve-process
+[14]
+“Common Vulnerability Scoring System Version 4.0,” FIRST.ORG. 
+Available: https://www.first.org/cvss/v4-0/
+[15]
+B. Dodiya, U. K. Singh, and V. Gupta, “Trend Analysis of the CVE Classes AcrossCVSS Metrics,”2021.
+Available:
+https://www.ijcaonline.org/archives/volume183/number33/dodiya-2021-ijca-921718.pdf
+[16]
+J. Wunder, A. Kurtz, C. Eichenmüller, F. Gassmann, and Z. Benenson, “Shedding
+Light on CVSS Scoring Inconsistencies: A User-Centric Study on Evaluating Widespread Security Vulnerabilities,”
+Available:
+http://arxiv.org/abs/2308.15259
+[17]
+J. M. Spring et al., “PRIORITIZING VULNERABILITY RESPONSE: A
+STAKEHOLDER-SPECIFIC VULNERABILITY CATEGORIZATION (VERSION 2.0),” 2021.
+Available:
+https://www.sei.cmu.edu/documents/606/2021_019_001_653461.pdf
+[18]
+“CISA Stakeholder-Specific Vulnerability Categorization (SSVC),” CISA Stakeholder-Specific Vulnerability Categorization (SSVC).
+Available:
+https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc
+[19]
+26S. Quinn, “Using Business Impact Analysis to Inform Risk Prioritization and Response,” 2022. doi: 10.6028/NIST.IR.8286D.ipd.
+[20]
+“Guide for conducting risk assessments,” Gaithersburg, MD, 2012. doi:
+10.6028/NIST.SP.800-30r1.
+[21]
+C. Paulsen, J. Boyens, N. Bartol, and K. Winkler, “Criticality analysis process
+model: prioritizing systems and components,” Gaithersburg, MD, Apr. 2018. doi:
+10.6028/NIST.IR.8179.
+[22]
+F. Emergency Management Agency, “Business Process Analysis and Business
+Impact Analysis User Guide - July 2019,” 2019.
+Available:
+https://www.fema.gov/sites/default/files/2020-07/fema_BPA-BIA-Users-Guide_070119.pdf
+[23]
+“CAPEC - Common Attack Pattern Enumeration and Classification,” MITRE - About CAPEC.
+Available:
+https://capec.mitre.org/about/new_to_capec.html
+[24]
+“Vulncheck Free API Key,” Vulncheck.
+Available: https://docs.vulncheck.com/getting-started/api-tokens
