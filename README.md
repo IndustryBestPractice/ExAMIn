@@ -1,5 +1,40 @@
 # ExAMIn
-Vulnerability Prioritization Framework
+Risk Based Vulnerability Prioritization Framework
+
+## HOW TO USE THE DATABASE
+The file ExAMIn.db is updated daily via an automated process. If you just want to download the db and use it for yourself as a good centralized place for basic CVE data, please do!
+
+The main tables are:
+**cve_unified** - The main unification and normalization table for all the datasources.
+
+**cvg** - This contains the CVE + latest native CVSS score and vector for each CVE + the CVG score and vector.
+
+**cvg_reduced** - This contains the CVE + CVG score and vector + the severity reduction matrix information, details and results.
+
+**cve_risk_table** - This contains the CVE + KEV + date published/modified + latest CVSS score/vector + cvg score/vector + original criticality + reduced criticality/reasoning + cwes + SSVC data. This is the most helpful table in my opinion and is the one the webpage is built off of.
+
+## HOW TO DOWNLOAD AND RUN YOURSELF
+If you want to download and run yourself, just download all the python files. Create a VENV if you want to. Next, install dependencies if needed. Nothing crazy is needed - just things like pandas, requests, numpy, ijson.
+Run the **ExAMIn.py** file which will run the ENTIRE chain and create a new ExAMIn.db file, and index.db and index.db.gz file.
+
+If you believe you have additional threat intel that changes a CVE in some way, feel free to create a file in the CTI directory named like CVE-2026-113007.json. It is a standard json file that takes any CVSS vector from any CVSS version, and updates the ExAMIN.db cve_unified table before any additional CVG or risk reduction is done on them. Valid values are:
+
+- Any valid base CVSS vector string key/value pair from any CVSS version.
+        - **NOTE** if you use a v2 metric, the CVE must have a CVSS vector string in one of the datasources already for it to be updated. Same goes for v3 and v4. This is intended to modify the base characteristics of a CVE before any CVG or other risk based work is performed.
+Examples are:
+- AV:<P/L/A/N>
+- SSVC_EXPLOITABLE:<none/poc/active>
+- SSVC_AUTOMATABLE:<no/yes>
+- SSVC_TECHNICAL_IMPACT:<partial/total>
+- NOTE1:"First note"
+- NOTE2:"Second note"
+- NOTE3:"etc..."
+
+If you want to run the process without re-downloading all the datasources again because that can take a while, just create a duplicate chain in the ExAMIn.py file without the datasource_pull entry or run each of the processes manually like so:
+
+python3 database_create.py && python3 cti_input.py && python3 calibrated_vector_generation_class.py && python3 webpage_export.py
+
+# WHERE THIS PROJECT CAME FROM
 
 **ExAMIn (Exploitable, Automatable, Mission Impact, Wellbeing Impact, ATT&CK Mapping INdex)** is an open-source vulnerability prioritization framework designed to help resource-constrained organizations focus remediation efforts on vulnerabilities that present the greatest real-world risk.
 
@@ -75,6 +110,8 @@ CVG attempts to normalize vulnerabilities into a comparable modern scoring model
 - Leveraging CWE correlations.
 - Using probabilistic mapping of missing metrics.
 - Producing approximate CVSSv4 vector strings for older vulnerabilities.
+
+![alt text](Research and Images/cvg-upgrade-path.png)
 
 Research found generated vectors achieved approximately:
 
