@@ -99,6 +99,9 @@ This enrichment provides:
 - CVSS metadata
 - SSVC decision points
 - ATT&CK mapping opportunities
+- Complete CVE picture
+
+![CVE meta data overlap](Research%20and%20Images/cve-metric-overlap-in-datasets.png)
 
 ### 3. Calibrated Vector Generation (CVG)
 
@@ -111,7 +114,7 @@ CVG attempts to normalize vulnerabilities into a comparable modern scoring model
 - Using probabilistic mapping of missing metrics.
 - Producing approximate CVSSv4 vector strings for older vulnerabilities.
 
-![CVG Flowchart](Research and Images/cvg-upgrade-path.png)   
+![CVG Flowchart](Research%20and%20Images/cvg-upgrade-path.png)   
 
 Research found generated vectors achieved approximately:
 
@@ -119,7 +122,11 @@ Research found generated vectors achieved approximately:
 - 74.7% accuracy when transforming CVSSv3 → CVSSv4
 - This closely correlates with existing transformation accuracy where existing v2 → v3 and existing v3 → v4 were approximately 80% consistent on identical per metric comparison.
 
-The goal of updating all CVE's to a consistent scoring method is to achieve a consistent analysis of "risk".
+The goal of updating all CVE's to a consistent scoring method is to achieve a consistent analysis of "risk". Because more than 70% of CVE's exist within 1.0 CVSS point of a criticality phase change, using the most current risk aware scoring method if vital:
+![CVSS v2 Transition Banding](Research%20and%20Images/cvss-transition-banding-v2.png)
+![CVSS v3 Transition Banding](Research%20and%20Images/cvss-transition-banding-v3.png)
+![CVSS v4 Transition Banding](Research%20and%20Images/cvss-transition-banding-v4.png)
+![CVSS Transition Banding Summary](Research%20and%20Images/cvss-transition-phases.png)
 
 ### 4. SSVC Prioritization
 
