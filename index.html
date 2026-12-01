@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExAMIn - Context-Driven Vulnerability Prioritization</title>
+
+    <meta name="description"
+          content="ExAMIn combines CVSS, SSVC, KEV intelligence, exploitability data, and contextual risk analysis to help defenders focus on the vulnerabilities that matter most.">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+
+        <div class="logo">
+            ExAMIn
+        </div>
+
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#sources">Data Sources</a>
+            <a href="#architecture">Architecture</a>
+
+            <button id="themeToggle">
+                🌙
+            </button>
+        </nav>
+
+    </div>
+</header>
+
+<section class="comparison reveal">
+
+<div class="container">
+
+<h2>
+Why ExAMIn?
+</h2>
+
+<div class="comparison-grid">
+
+<div class="comparison-card negative">
+
+<h3>
+Traditional CVE Databases
+</h3>
+
+<ul>
+<li>Show severity</li>
+<li>Limited context</li>
+<li>Thousands of findings</li>
+<li>No prioritization</li>
+</ul>
+
+</div>
+
+<div class="comparison-card positive">
+
+<h3>
+ExAMIn
+</h3>
+
+<ul>
+<li>Contextual risk</li>
+<li>KEV awareness</li>
+<li>SSVC integration</li>
+<li>Actionable prioritization</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="hero">
+
+    <div class="container hero-grid">
+        <div class="hero-glow">
+            <div class="hero-content">
+
+                <span class="pill">
+                    Open Source Vulnerability Prioritization
+                </span>
+
+                <h1>
+                    Stop Drowning in CVEs.
+                    Start Prioritizing Risk.
+                </h1>
+
+                <p>
+                    Analyze more than 400,000 vulnerabilities using
+                    CVSS, SSVC, KEV intelligence, exploitability signals,
+                    and contextual risk analysis.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="./web/" class="btn-primary">
+                        Launch ExAMIn
+                    </a>
+
+                    <a href="https://github.com/IndustryBestPractice/ExAMIn"
+                    class="btn-secondary">
+                        View Source
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="screenshot-carousel">
+
+            <img
+                src="assets/screenshots/dashboard.png"
+                class="active"
+                alt="Dashboard">
+
+            <img
+                src="assets/screenshots/heatmap.png"
+                alt="Heatmap">
+
+            <img
+                src="assets/screenshots/filters.png"
+                alt="Filters">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="github-stats">
+
+    <div class="container">
+
+        <div class="github-card">
+
+            <div>
+                ⭐ <span id="stars">--</span>
+            </div>
+
+            <div>
+                🍴 <span id="forks">--</span>
+            </div>
+
+            <div>
+                👀 <span id="watchers">--</span>
+            </div>
+
+            <div>
+                🐞 <span id="issues">--</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+        <div>
+            <h3>400K+</h3>
+            <p>CVEs Indexed</p>
+        </div>
+
+        <div>
+            <h3>CVSS v4</h3>
+            <p>Native Support</p>
+        </div>
+
+        <div>
+            <h3>CISA KEV</h3>
+            <p>Integrated Intelligence</p>
+        </div>
+
+        <div>
+            <h3>SSVC</h3>
+            <p>Decision Framework</p>
+        </div>
+
+        <div>
+            <h3>Open Source</h3>
+            <p>Community Driven</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="problem">
+
+    <div class="container narrow">
+
+        <h2>The Problem</h2>
+
+        <p>
+            Security teams routinely face thousands of reported
+            vulnerabilities. Traditional vulnerability
+            management focuses on severity scores.
+            Effective vulnerability management focuses on risk.
+        </p>
+
+        <p>
+            ExAMIn helps identify the vulnerabilities
+            most likely to deserve remediation effort by combining
+            exploitability, impact, known exploitation,
+            and contextual risk factors.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="features reveal">
+<section id="features" class="features">
+
+    <div class="container">
+
+        <h2>What Makes ExAMIn Different?</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3>Context Matters</h3>
+                <p>
+                    CVSS alone cannot explain risk.
+                    ExAMIn incorporates additional factors
+                    that influence prioritization decisions.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Exploit Intelligence</h3>
+                <p>
+                    Integrates CISA Known Exploited
+                    Vulnerabilities and exploitability data.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>SSVC Integration</h3>
+                <p>
+                    Supports stakeholder-focused decision making
+                    instead of pure severity scoring.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Advanced Filtering</h3>
+                <p>
+                    Explore hundreds of thousands of CVEs using
+                    multi-dimensional interactive filtering.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Fast SQLite Backend</h3>
+                <p>
+                    Lightweight, portable, and deployable
+                    directly through GitHub Pages.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Open Source</h3>
+                <p>
+                    Fully transparent methodology and
+                    reproducible data pipeline.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</section>
+
+<section class="screenshots reveal">
+
+    <div class="container">
+
+        <h2>
+            Built for Analysts
+        </h2>
+
+        <p class="section-intro">
+            Explore hundreds of thousands of CVEs
+            with a responsive interface focused
+            on prioritization rather than reporting.
+        </p>
+
+        <div class="screenshot-grid">
+
+            <img src="assets/screenshots/heatmap.png">
+            <img src="assets/screenshots/filters.png">
+            <img src="assets/screenshots/details.png">
+            <img src="assets/screenshots/search.png">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="sources reveal">
+<section id="sources" class="sources">
+
+    <div class="container">
+
+        <h2>Powered By Trusted Data Sources</h2>
+
+        <div class="card-grid">
+
+            <div class="card">NVD</div>
+            <div class="card">CISA KEV</div>
+            <div class="card">CVSS v4</div>
+            <div class="card">SSVC</div>
+            <div class="card">VulnCheck</div>
+
+        </div>
+
+    </div>
+
+</section>
+</section>
+
+<section class="architecture reveal">
+<section id="architecture" class="architecture">
+
+    <div class="container">
+
+        <h2>Data Pipeline</h2>
+
+        <div class="pipeline">
+
+            <div>NVD + KEV + VulnCheck</div>
+            <div>↓</div>
+            <div>Enrichment Engine</div>
+            <div>↓</div>
+            <div>Risk Scoring</div>
+            <div>↓</div>
+            <div>SQLite Database</div>
+            <div>↓</div>
+            <div>Interactive Web UI</div>
+
+        </div>
+
+    </div>
+
+</section>
+</section>
+
+<section class="cta">
+
+    <div class="container narrow">
+
+        <h2>
+            Focus on What Actually Matters.
+        </h2>
+
+        <p>
+            Prioritize vulnerabilities using context,
+            not just severity scores.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="./web/" class="btn-primary">
+                Launch ExAMIn
+            </a>
+
+            <a href="https://github.com/IndustryBestPractice/ExAMIn"
+               class="btn-secondary">
+                GitHub Repository
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+<div class="container footer-grid">
+
+<div>
+
+<h3>ExAMIn</h3>
+
+<p>
+Context-driven vulnerability prioritization.
+</p>
+
+</div>
+
+<div>
+
+<a href="./web/">
+Launch Application
+</a>
+
+</div>
+
+<div>
+
+<a href="https://github.com/IndustryBestPractice/ExAMIn">
+GitHub Repository
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
