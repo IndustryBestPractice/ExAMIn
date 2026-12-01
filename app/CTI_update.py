@@ -1,0 +1,20 @@
+import subprocess
+import sys
+
+# Using rapid7 as an example data pull for getting vulnerability information from a VM product
+#script_chain = ["rapid7_bulk_api_export","rapid7_bulk_api_vuln_remediation_export","rapid7_parquet_reader","datasource_pull","cve_likelihood_output","calibrated_vector_generation","archive_files"]
+script_chain = ["cti_input","calibrated_vector_generation_class","webpage_export"]
+
+for script in script_chain:
+    print(f"Running {script}.py")
+    try:
+        result = subprocess.run(
+            [sys.executable, f"{script}.py"],
+            capture_output = True,
+            text = True,
+            check = True
+        )
+    except subprocess.CalledProcessError as e:
+        print(f"Error running {script}.py: {e}")
+    except FileNotFoundError:
+        print(f"{script}.py not found.")
