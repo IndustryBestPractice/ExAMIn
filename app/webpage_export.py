@@ -3,6 +3,7 @@
 #!pip3 install pandas
 import os
 from collections import defaultdict
+from pathlib import Path
 import json
 import sqlite3
 
@@ -106,7 +107,10 @@ from compression import gzip
 import shutil
 
 input_file = "index.db"
-output_file = "index.db.gz"
+
+#output_file = "index.db.gz"
+output_file = Path.cwd() / ".." / "web" / "index.db.gz"
+output_file = output_file.resolve()
 
 with open(input_file, 'rb') as f_in:
     with gzip.open(output_file, 'wb', compresslevel=6) as f_out:
