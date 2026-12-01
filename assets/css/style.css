@@ -1,0 +1,350 @@
+:root {
+
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --text: #111827;
+    --muted: #64748b;
+
+    --primary: #2563eb;
+    --border: #e2e8f0;
+
+}
+
+[data-theme="dark"] {
+
+    --bg: #0b1020;
+    --bg-alt: #111827;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+
+    --primary: #3b82f6;
+    --border: rgba(255,255,255,.1);
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.github-card {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 2rem;
+
+    justify-content: center;
+
+    padding: 2rem;
+
+    border-radius: 16px;
+
+    background: var(--bg-alt);
+
+    border: 1px solid var(--border);
+
+}
+
+.reveal {
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+
+}
+
+.reveal.show {
+
+    opacity: 1;
+    transform: translateY(0);
+
+}
+
+body {
+
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        Inter,
+        Segoe UI,
+        sans-serif;
+
+    transition: .3s;
+
+}
+
+.container {
+
+    width: min(1200px, 95%);
+    margin: auto;
+
+}
+
+.header {
+
+    position: sticky;
+    top: 0;
+
+    backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.header .container {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1rem 0;
+
+}
+
+nav {
+
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+}
+
+nav a {
+
+    color: var(--text);
+    text-decoration: none;
+
+}
+
+.hero-glow {
+
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    top: -250px;
+    right: -150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(59,130,246,.25),
+            transparent 70%
+        );
+
+    filter: blur(60px);
+
+}
+
+.hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.hero-grid {
+
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(350px,1fr));
+
+}
+
+.hero h1 {
+
+    font-size: clamp(3rem,8vw,5rem);
+
+}
+
+.hero-buttons {
+
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    margin-top: 2rem;
+
+}
+
+.screenshot-carousel {
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    height: 700px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+}
+
+.screenshot-carousel img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center center;
+
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.screenshot-carousel img.active {
+    opacity: 1;
+}
+
+.screenshot-carousel img.active {
+
+    opacity: 1;
+
+}
+
+.screenshot-grid {
+
+    display: grid;
+
+    gap: 2rem;
+
+    margin-top: 3rem;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(350px,1fr));
+
+}
+
+.screenshot-grid img {
+
+    width: 100%;
+
+    border-radius: 16px;
+
+    border: 1px solid var(--border);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.screenshot-grid img:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.2);
+
+}
+
+.btn-primary {
+
+    background: var(--primary);
+    color: white;
+
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+}
+
+.btn-secondary {
+
+    border: 1px solid var(--border);
+
+    padding: 1rem 1.5rem;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+    color: var(--text);
+
+}
+
+.card-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px,1fr));
+
+    gap: 1.5rem;
+
+}
+
+.card {
+
+    padding: 2rem;
+
+    border-radius: 16px;
+
+    background: var(--bg-alt);
+
+    border: 1px solid var(--border);
+
+}
+
+.stats,
+.problem,
+.features,
+.sources,
+.architecture,
+.cta {
+
+    padding: 5rem 0;
+
+}
+
+.stats-grid {
+
+    display: grid;
+    gap: 2rem;
+
+    text-align: center;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+
+}
+
+.pipeline {
+
+    display: grid;
+    gap: 1rem;
+
+    text-align: center;
+
+    font-size: 1.2rem;
+
+}
+
+.footer {
+
+    border-top:
+        1px solid var(--border);
+
+    text-align: center;
+
+    padding: 2rem 0;
+
+}
