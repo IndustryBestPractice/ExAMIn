@@ -30,11 +30,18 @@ jobs:
         run: |
           pip install -r app/requirements.txt
 
-      - name: Run Process
+      - name: Run datasource_pull
         env:
           ExAMIn_Vulncheck_API: ${{ secrets.EXAMIN_VULNCHECK_API }}
         run: |
-          python app/ExAMIn.py
+          #python app/ExAMIn.py
+          python app/datasource_pull.py
+
+      - name: Run database_create
+        env:
+          ExAMIn_Vulncheck_API: ${{ secrets.EXAMIN_VULNCHECK_API }}
+        run: |
+          python app/database_create.py
 
       - name: Commit Changes
         run: |
