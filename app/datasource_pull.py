@@ -43,6 +43,8 @@ headers = {
 "Accept": "application/json",
 "Authorization": f"Bearer {gv.vulncheck_api_key}"}
 
+gv.logger(f"vulncheck token length is: {len(gv.vulncheck_api_key)}")
+
 #############################
 # Downloading vulncheck KEV #
 #############################
