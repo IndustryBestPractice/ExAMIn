@@ -37,14 +37,23 @@ jobs:
         env:
           ExAMIn_Vulncheck_API: ${{ secrets.EXAMIN_VULNCHECK_API }}
         run: |
-          #python app/ExAMIn.py
           python app/datasource_pull.py
 
       - name: Run database_create
-        env:
-          ExAMIn_Vulncheck_API: ${{ secrets.EXAMIN_VULNCHECK_API }}
         run: |
           python app/database_create.py
+
+      - name: Run cti_input
+        run: |
+          python app/cti_input.py
+
+      - name: Run calibrated_vector_generation
+        run: |
+          python app/calibrated_vector_generation_class.py
+
+      - name: Run webpage_export
+        run: |
+          python app/webpage_export.py
 
       - name: Commit Changes
         run: |
