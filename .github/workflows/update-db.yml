@@ -32,7 +32,7 @@ jobs:
 
       - name: Run Process
         env:
-          ExAMIn_Vulncheck_API: ${{ secrets.ExAMIn_Vulncheck_API }}
+          ExAMIn_Vulncheck_API: ${{ secrets.EXAMIN_VULNCHECK_API }}
         run: |
           python app/ExAMIn.py
 
