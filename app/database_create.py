@@ -18,7 +18,8 @@ import pandas as pd
 import requests
 import global_variables as gv
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 
 ##########################################
 # NOW WE LOAD OUR DATA INTO OUR DATABASE #

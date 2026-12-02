@@ -7,7 +7,8 @@ import sqlite3
 from pathlib import Path
 import global_variables as gv
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 
 gv.logger.info("#######################")
 gv.logger.info("# Importing CTI files #")

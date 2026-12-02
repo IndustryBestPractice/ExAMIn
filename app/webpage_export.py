@@ -15,7 +15,8 @@ import global_variables as gv
 
 #python3 -m http.server 8000
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 webpage_output = f"{cwd}/data.json"
 
 with open(gv.examin_scoring_file, "r") as f:

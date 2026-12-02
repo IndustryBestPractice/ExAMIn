@@ -1,5 +1,9 @@
 import subprocess
 import sys
+from pathlib import Path
+
+#cwd = os.getcwd()
+cwd = Path(__file__).resolve().parent
 
 # Using rapid7 as an example data pull for getting vulnerability information from a VM product
 #script_chain = ["rapid7_bulk_api_export","rapid7_bulk_api_vuln_remediation_export","rapid7_parquet_reader","datasource_pull","cve_likelihood_output","calibrated_vector_generation","archive_files"]
@@ -9,7 +13,7 @@ for script in script_chain:
     print(f"Running {script}.py")
     try:
         result = subprocess.run(
-            [sys.executable, f"{script}.py"],
+            [sys.executable, f"{cwd}/{script}.py"],
             capture_output = True,
             text = True,
             check = True

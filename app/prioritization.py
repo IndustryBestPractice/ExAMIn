@@ -31,7 +31,8 @@ gv.logger.info("##########################")
 gv.logger.info("# Prioritization Process #")
 gv.logger.info("##########################")
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 
 ############################
 # GENERATE TEST ASSET FILE #

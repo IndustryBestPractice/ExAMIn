@@ -4,6 +4,7 @@ import csv
 import time
 import zipfile
 import gzip
+import glob
 import os
 import shutil
 import json
@@ -17,10 +18,12 @@ import re
 import sqlite3
 import pandas as pd
 import requests
+from pathlib import Path
 import global_variables as gv
 
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 gv.folder_create(gv.tmp_dir)
 
 gv.logger.info("############################")
@@ -69,6 +72,9 @@ gv.logger.info(f"\tDone...")
 gv.logger.info(f"Processing file {gv.tmp_dir}/vulncheck_kev/vulncheck_known_exploited_vulnerabilities.json")
 with open(f'{gv.tmp_dir}/vulncheck_kev/vulncheck_known_exploited_vulnerabilities.json', "r") as json_file:
     vulncheck_kev_data = json.load(json_file)
+
+# Cleaning up after ourselves
+Path(f'{gv.tmp_dir}/vulncheck_kev/vulncheck_known_exploited_vulnerabilities.json').unlink(missing_ok=True)
 
 vulncheck_kev_dict = {}
 
@@ -322,6 +328,16 @@ with open(output_csv, "w", newline="", encoding="utf-8") as out_f:
 
 gv.logger.info(f"\tWriting CISA Vulnrichment data to {output_csv} complete!")
 
+# Cleaning up after ourselves
+cleanup = os.path.join(vulnrichment_dir, "vulnrichment-develop")
+
+try:
+    shutil.rmtree(cleanup)
+    print("Folder and contents deleted successfully")
+except FileNotFoundError:
+    print("The folder does not exist")
+except PermissionError:
+    print("Permission denied to delete the folder")   
 
 #####################################################################
 # Now we download the NVD catalogue and process it to it's end file #
@@ -764,6 +780,16 @@ with open(output_csv, "w", newline="", encoding="utf-8") as out_f:
 
 gv.logger.info(f"\tWriting NVD Vulnrichment data to {output_csv} complete!")
 
+cleanup = f"{nvd_dir}/cvelistV5-main/cves"
+
+try:
+    shutil.rmtree(cleanup)
+    print("Folder and contents deleted successfully")
+except FileNotFoundError:
+    print("The folder does not exist")
+except PermissionError:
+    print("Permission denied to delete the folder")   
+
 ######################################################################
 # Now we download the EPSS catalogue and process it to it's end file #
 ######################################################################
@@ -1008,9 +1034,22 @@ for subdir, _, files in os.walk(root_dir):
                     #",".join((map(str,list(normalized[0].values()))))
                     #retval.append(",".join((map(str,list(out.values())))))
                     #rows.append(out)
+                #gv.logger.info(f"\tCleaning up file {file_path}")
+                #Path(file).unlink(missing_ok=True)
+                #if os.path.exists(file):
+                #    gv.logger.error(f"Error deleting file {file_path}")
             except Exception as e:
                 gv.logger.error(f"\tFailed to parse {file_path}: {e}")
+                #gv.logger.info(f"\tCleaning up file {file_path}")
+                #Path(file).unlink(missing_ok=True)
+                #if os.path.exists(file):
+                #    gv.logger.error(f"Error deleting file {file_path}")
         gv.logger.info(f"\tDone with file {file}")
+        # Cleaning up after ourselves
+        #gv.logger.info(f"\tCleaning up file {file_path}")
+        #Path(file).unlink(missing_ok=True)
+        #if os.path.exists(file):
+        #    gv.logger.error(f"Error deleting file {file_path}")
 
 """
 Now we write nvd vulncheck2 data to output CSV
@@ -1034,6 +1073,34 @@ with open(output_csv, newline='', encoding='utf-8') as f:
 #print(f"Number of total lines in file: {len(rows)}")
 
 gv.logger.info(f"\tWriting Vulncheck NVD2++ data to {output_csv} complete!")
+
+# Define directory and pattern
+directory = vulncheck_nvd2
+pattern = "nvdcve*.json"  # Matches the JSON files
+
+# Get list of files matching the pattern
+files = glob.glob(os.path.join(directory, pattern))
+
+# Delete each file
+for file in files:
+    try:
+        os.remove(file)
+        gv.logger.info(f"Deleted: {file}")
+    except Exception as e:
+        gv.logger.error(f"Error deleting {file}: {e}")   
+
+
+"""
+cleanup = f"{vulncheck_nvd2}"
+
+try:
+    shutil.rmtree(cleanup)
+    print("Folder and contents deleted successfully")
+except FileNotFoundError:
+    print("The folder does not exist")
+except PermissionError:
+    print("Permission denied to delete the folder")   
+"""
 
 
 """
@@ -1171,6 +1238,9 @@ try:
             #rows.append(out)
 except Exception as e:
     gv.logger.error(f"Failed to parse {file_path}: {e}")
+
+# cleaning up after ourselves
+Path(file_path).unlink(missing_ok = True)
 
 """
 Here we save our file data

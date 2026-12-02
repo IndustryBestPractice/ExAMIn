@@ -31,7 +31,8 @@ gv.logger.info("########################################################")
 gv.logger.info("# Loading the Calibrated Vector Generation (CVG) logic #")
 gv.logger.info("########################################################")
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 
 cvss_all_data_export = f'{cwd}/cvss_all_vector_cwe_export.csv'
 export_file_name = cvss_all_data_export

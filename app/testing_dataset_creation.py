@@ -25,6 +25,9 @@ import ssvc_decision
 
 import calibrated_vector_generation_class as cvg
 
+#cwd = os.getcwd()
+cwd = gv.cwd
+
 with open(gv.examin_scoring_file, "r") as f:
     config = json.load(f)
 

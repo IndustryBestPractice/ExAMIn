@@ -9,7 +9,8 @@ gv.logger.info("#################################")
 gv.logger.info("# SSVC Likelihood Determination #")
 gv.logger.info("#################################")
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 with open(gv.examin_scoring_file, "r") as f:
     config = json.load(f)
 

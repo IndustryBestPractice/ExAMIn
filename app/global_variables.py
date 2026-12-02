@@ -4,6 +4,7 @@ import sys
 import logging
 from logging.handlers import RotatingFileHandler
 import math
+from pathlib import Path
 
 class ColorFormatter(logging.Formatter):
     COLORS = {
@@ -42,7 +43,8 @@ logger.info("##########################################")
 logger.info("# Loading global variables and functions #")
 logger.info("##########################################")
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = Path(__file__).resolve().parent
 running_user = os.getlogin()
 
 ########################################################################

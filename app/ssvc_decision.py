@@ -5,7 +5,8 @@ gv.logger.info("###############################")
 gv.logger.info("# SSVC Decision Determination #")
 gv.logger.info("###############################")
 
-cwd = os.getcwd()
+#cwd = os.getcwd()
+cwd = gv.cwd
 
 """
 This is a heat map that shows the intersection between Likelihood (left column)
