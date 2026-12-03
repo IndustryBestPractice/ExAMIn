@@ -82,6 +82,8 @@ def is_populated(value):
 tmp_dir = f"{cwd}/tmp"
 #folder_create(tmp_dir)
 
+github_actions = True
+
 capec_dir = f"{tmp_dir}/mitre_capec"
 capec_zip_url = "https://capec.mitre.org/data/csv/658.csv.zip"
 capec_file = fr"{capec_dir}/658.csv" 
