@@ -734,7 +734,7 @@ def import_cti(
 
 if __name__ == "__main__":
 
-    cwd = Path.cwd()
+    cwd = gv.cwd
 
     import_cti(
         cwd=cwd,
