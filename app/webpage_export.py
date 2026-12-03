@@ -104,7 +104,8 @@ conn.close()
 
 print("Created index.db with table and indexes")
 
-if (gv.github_actions):
+#if (gv.github_actions):
+if os.getenv("GITHUB_ACTIONS") == "true":
     varNone = None
 else:
     from compression import gzip
