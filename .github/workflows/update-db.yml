@@ -3,7 +3,7 @@ name: Update ExAMIn Database
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "17 */4 * * *"
 
 permissions:
   contents: write
