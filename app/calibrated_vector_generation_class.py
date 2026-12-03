@@ -63,7 +63,7 @@ class cvg():
     # Build map for CVE -> CWE
     v3_cve_cwe_map = {}
     v4_cve_cwe_map = {}
-    db_path = "./ExAMIn.db"
+    db_path = gv.examin_db_path
     db_data = None
     # This was generated with AI assistance because I wasn't able to make it elegant and fast on my own using straight python and no numpy/pandas
     # v3 upgrade nodes
