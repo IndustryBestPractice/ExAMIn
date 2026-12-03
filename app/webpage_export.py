@@ -104,20 +104,23 @@ conn.close()
 
 print("Created index.db with table and indexes")
 
-#from compression import gzip
-#import shutil
+if (gv.github_actions):
+    varNone = None
+else:
+    from compression import gzip
+    import shutil
 
-input_file = "index.db"
+    input_file = "index.db"
 
-#output_file = "index.db.gz"
-output_file = Path.cwd() / ".." / "web" / "index.db.gz"
-output_file = output_file.resolve()
+    #output_file = "index.db.gz"
+    output_file = Path.cwd() / ".." / "web" / "index.db.gz"
+    output_file = output_file.resolve()
 
-#with open(input_file, 'rb') as f_in:
-#    with gzip.open(output_file, 'wb', compresslevel=6) as f_out:
-#        shutil.copyfileobj(f_in, f_out)
+    with open(input_file, 'rb') as f_in:
+        with gzip.open(output_file, 'wb', compresslevel=6) as f_out:
+            shutil.copyfileobj(f_in, f_out)
 
-#print(f"Compressed {input_file} to {output_file}")   
+    print(f"Compressed {input_file} to {output_file}")   
 #################
 # web db create #
 #################
