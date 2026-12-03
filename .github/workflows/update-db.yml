@@ -1,26 +1,20 @@
 name: Update ExAMIn Database
 
 on:
-
   workflow_dispatch:
-
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
 
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
 
