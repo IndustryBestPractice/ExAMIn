@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# pycache
+__pycache__/
+
+# working tmp directory
+tmp/
+
+# Files generated during running but do not need to be added to the repo
+index.db
+ExAMIn.db
+ExAMIn.log
+ExAMIn_output.csv
