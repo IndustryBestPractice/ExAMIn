@@ -57,7 +57,7 @@ jobs:
 
       - name: Compress database
         run: |
-          gzip -c app/index.db > web/index.db.gz
+          gzip -c index.db > web/index.db.gz
 
       - name: Commit Changes
         run: |
