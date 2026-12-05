@@ -1728,13 +1728,20 @@ class cvg():
         likelihood_reduced_values = []
         for index, entry in enumerate(self.all_v4):
             #slr.manual_calc_mem("CVE-2026-0073","CVG:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N","no",config)
-            reduction = slr.manual_calc_mem(entry['cve_id'],entry['cvss_v40_vector'],entry['ssvc_automatable'],entry['ssvc_exploitable'],entry['cisa_kev'],config)
-            likelihood = ssvc_likelihood.manual_calc_mem(entry['ssvc_exploitable'], entry['ssvc_automatable'], entry['ssvc_technical_impact'], config)
-            reduction_amount = reduction['lvl_reduction_amount']
-            reduction_reason = reduction['reduction_reasoning']
-            reduction_level = max(1, likelihood['level'] - reduction_amount)
-            reduction_rating = ssvc_likelihood.likelihood_level_to_rating_mapper[reduction_level]
-            reduction_criticality = ssvc_likelihood.likelihood_level_to_criticality_mapper[reduction_level]
+            if entry['cisa_kev'] == 'True':
+                reduction_amount = 0
+                reduction_reason = "CVE is in CISA KEV and cannot be reduced."
+                reduction_level = 5
+                reduction_rating = 'Certain'
+                reduction_criticality = 'Critical'
+            else:
+                reduction = slr.manual_calc_mem(entry['cve_id'],entry['cvss_v40_vector'],entry['ssvc_automatable'],entry['ssvc_exploitable'],entry['cisa_kev'],config)
+                likelihood = ssvc_likelihood.manual_calc_mem(entry['ssvc_exploitable'], entry['ssvc_automatable'], entry['ssvc_technical_impact'], config)
+                reduction_amount = reduction['lvl_reduction_amount']
+                reduction_reason = reduction['reduction_reasoning']
+                reduction_level = max(1, likelihood['level'] - reduction_amount)
+                reduction_rating = ssvc_likelihood.likelihood_level_to_rating_mapper[reduction_level]
+                reduction_criticality = ssvc_likelihood.likelihood_level_to_criticality_mapper[reduction_level]
             likelihood_reduced_values.append((entry['cve_id'],entry['cvss_v40_score'],entry['cvss_v40_vector'],reduction_amount,reduction_reason,reduction_level,reduction_rating,reduction_criticality))
 
 
@@ -1815,10 +1822,16 @@ class cvg():
             cvg_score = self.all_v4[index]['cvss_v40_score']
             cvg_vector = self.all_v4[index]['cvss_v40_vector']
             likelihood = ssvc_likelihood.manual_calc_mem(entry['ssvc_exploitable'],entry['ssvc_automatable'],entry['ssvc_technical_impact'], config)
-            likelihood_cluster = likelihood['cluster']
-            likelihood_level = likelihood['level']
-            likelihood_rating = ssvc_likelihood.likelihood_cluster_to_rating_mapper[likelihood['cluster']]
-            likelihood_criticality = ssvc_likelihood.likelihood_cluster_to_criticality_mapper[likelihood['cluster']]
+            if entry['cisa_kev'] == 'True':
+                likelihood_cluster = 7
+                likelihood_level = 5
+                likelihood_rating = "Certain"
+                likelihood_criticality = 'Critical'
+            else:
+                likelihood_cluster = likelihood['cluster']
+                likelihood_level = likelihood['level']
+                likelihood_rating = ssvc_likelihood.likelihood_cluster_to_rating_mapper[likelihood['cluster']]
+                likelihood_criticality = ssvc_likelihood.likelihood_cluster_to_criticality_mapper[likelihood['cluster']]
 
             rows.append((cve_id,cvss_latest_score,cvss_latest_vector,cvg_score,cvg_vector,likelihood_cluster,likelihood_level,likelihood_rating,likelihood_criticality))
 
@@ -1894,8 +1907,11 @@ class cvg():
             ssvc_exploitation = entry['ssvc_exploitable']
             ssvc_automatable = entry['ssvc_automatable']
             ssvc_technical_impact = entry['ssvc_technical_impact']
-            likelihood = ssvc_likelihood.manual_calc_mem(entry['ssvc_exploitable'],entry['ssvc_automatable'],entry['ssvc_technical_impact'], config)
-            likelihood_rating = ssvc_likelihood.likelihood_cluster_to_rating_mapper[likelihood['cluster']]
+            if entry['cisa_kev'] == 'True':
+                likelihood_rating = "Certain"
+            else:
+                likelihood = ssvc_likelihood.manual_calc_mem(entry['ssvc_exploitable'],entry['ssvc_automatable'],entry['ssvc_technical_impact'], config)
+                likelihood_rating = ssvc_likelihood.likelihood_cluster_to_rating_mapper[likelihood['cluster']]
 
             ssvc_rows.append((cve_id,ssvc_exploitation,ssvc_automatable,ssvc_technical_impact,likelihood_rating))
 
